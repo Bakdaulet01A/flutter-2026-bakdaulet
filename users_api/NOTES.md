@@ -100,3 +100,36 @@ less than 1 second
 
 Dead Wi-Fi / timeout timing:
 about 10 seconds
+
+
+# Practice 12 Notes
+
+## Level 1 — Package verdicts
+
+1. shared_preferences — verified publisher flutter.dev, version 2.5.6, supports Android/iOS/Linux/macOS/Web/Windows, actively maintained, BSD-3-Clause style Flutter package for simple key-value settings. :chatgpt-content-reference{index="0"}
+
+2. flutter_secure_storage — publisher steenbakker.dev, version 11.2.0, supports Android/iOS/Linux/macOS/Web/Windows, actively maintained, BSD-3-Clause, used for encrypted sensitive data such as tokens. :chatgpt-content-reference{index="1"}
+
+3. path_provider — verified publisher flutter.dev, version 2.1.6, supports Android/iOS/Linux/macOS/Windows, BSD-3-Clause, used to get safe application directories such as Documents. :chatgpt-content-reference{index="2"}
+
+4. image_picker — verified publisher flutter.dev, version 1.2.4, 160 pub points, supports Android/iOS/Linux/macOS/Web/Windows, Apache-2.0/BSD-3-Clause, used for gallery and camera images. :chatgpt-content-reference{index="3"}
+
+5. permission_handler — publisher baseflow.com, version 13.0.2, 160 pub points, supports Android/iOS/Web/Windows, MIT licence, used to request and inspect runtime permissions. :chatgpt-content-reference{index="4"}
+
+6. url_launcher — verified publisher flutter.dev, version 6.3.3, supports Android/iOS/Linux/macOS/Web/Windows, BSD-3-Clause, used for https, mailto and tel links. :chatgpt-content-reference{index="5"}
+
+## Caret and pubspec.lock
+
+^1.2.0 accepts versions >=1.2.0 and <2.0.0.
+
+It accepts:
+- 1.2.0
+- 1.5.0
+- 1.9.9
+
+It refuses:
+- 1.1.9
+- 2.0.0
+- 2.1.0
+
+pubspec.lock is committed for an application so that everyone builds with the same exact resolved package versions.

@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/api/api_exception.dart';
+import '../../core/settings/settings_model.dart';
+import '../../core/settings/settings_screen.dart';
+import '../profile/profile_screen.dart';
 import 'user.dart';
 import 'users_model.dart';
 
@@ -11,14 +15,15 @@ class UsersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final model = context.watch<UsersModel>();
+    final settings = context.watch<SettingsModel>();
 
-    if (model.loading) {
+    if (model.loading && model.items.isEmpty) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     final error = model.error;
 
-    if (error != null) {
+    if (error != null && model.items.isEmpty) {
       return switch (error) {
         NoConnectionException() => _OfflineView(onRetry: model.load),
         NotFoundException() ||
@@ -31,31 +36,72 @@ class UsersScreen extends StatelessWidget {
       };
     }
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Users')),
-      body: RefreshIndicator(
-        onRefresh: model.load,
-        child: ListView.separated(
-          physics: const AlwaysScrollableScrollPhysics(),
-          itemCount: model.items.length,
-          separatorBuilder: (_, _) => const Divider(height: 1),
-          itemBuilder: (context, index) {
-            final user = model.items[index];
+    final filteredUsers = settings.city == null
+        ? model.items
+        : model.items
+              .where((user) => user.address.city == settings.city)
+              .toList();
 
-            return ListTile(
-              title: Text(user.name),
-              subtitle: Text('${user.email}\n${user.address.city}'),
-              isThreeLine: true,
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => UserDetailScreen(user: user),
-                  ),
-                );
-              },
-            );
-          },
-        ),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Users'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.person),
+            tooltip: 'Profile',
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const ProfileScreen()));
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings),
+            tooltip: 'Settings',
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+            },
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          if (model.fromCache)
+            MaterialBanner(
+              content: const Text('Saved data · no connection'),
+              actions: [
+                TextButton(onPressed: model.load, child: const Text('Retry')),
+              ],
+            ),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: model.load,
+              child: ListView.separated(
+                physics: const AlwaysScrollableScrollPhysics(),
+                itemCount: filteredUsers.length,
+                separatorBuilder: (_, _) => const Divider(height: 1),
+                itemBuilder: (context, index) {
+                  final user = filteredUsers[index];
+
+                  return ListTile(
+                    title: Text(user.name),
+                    subtitle: Text('${user.email}\n${user.address.city}'),
+                    isThreeLine: true,
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => UserDetailScreen(user: user),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -66,28 +112,69 @@ class UserDetailScreen extends StatelessWidget {
 
   final User user;
 
+  Future<void> _open(BuildContext context, Uri uri) async {
+    final opened = await launchUrl(uri);
+
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('No app can open this')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final website = user.website;
+
     return Scaffold(
       appBar: AppBar(title: Text(user.name)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
         children: [
-          Text('Username: ${user.username}'),
-          const SizedBox(height: 8),
-          Text('Email: ${user.email}'),
-          const SizedBox(height: 8),
-          Text('Phone: ${user.phone}'),
-          const SizedBox(height: 8),
-          Text('Website: ${user.website ?? '—'}'),
-          const SizedBox(height: 8),
-          Text('City: ${user.address.city}'),
-          const SizedBox(height: 8),
-          Text('Street: ${user.address.street}'),
-          const SizedBox(height: 8),
-          Text('Company: ${user.company.name}'),
-          const SizedBox(height: 8),
-          Text('Catch phrase: ${user.company.catchPhrase}'),
+          ListTile(
+            title: const Text('Username'),
+            subtitle: Text(user.username),
+          ),
+          ListTile(
+            leading: const Icon(Icons.email),
+            title: const Text('Email'),
+            subtitle: Text(user.email),
+            onTap: () async {
+              await _open(context, Uri(scheme: 'mailto', path: user.email));
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.phone),
+            title: const Text('Phone'),
+            subtitle: Text(user.phone),
+            onTap: () async {
+              await _open(context, Uri(scheme: 'tel', path: user.phoneDigits));
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.language),
+            title: const Text('Website'),
+            subtitle: Text(website ?? '—'),
+            onTap: website == null
+                ? null
+                : () async {
+                    await _open(context, Uri.parse('https://$website'));
+                  },
+          ),
+          ListTile(
+            title: const Text('City'),
+            subtitle: Text(user.address.city),
+          ),
+          ListTile(
+            title: const Text('Street'),
+            subtitle: Text(user.address.street),
+          ),
+          ListTile(
+            title: const Text('Company'),
+            subtitle: Text(user.company.name),
+          ),
+          ListTile(
+            title: const Text('Catch phrase'),
+            subtitle: Text(user.company.catchPhrase),
+          ),
         ],
       ),
     );
