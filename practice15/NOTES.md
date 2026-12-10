@@ -2,21 +2,41 @@
 
 Only real observations go here. Empty fields stay empty until the thing has happened.
 
-## Status without Lab 2
+## Status (2026-12-11, Lab 2 Travel Planner published)
 
-| Level | Can be done now | Blocked by Lab 2 |
+| Level | Done | Still open (mine to do unless noted) |
 |---|---|---|
-| 1 GitHub | profile (name, photo, bio), 90-second self review | repo rename, README, screenshots, topics, Release v1.0.1 |
-| 2 CV | skills keep/learning, layout | project paragraph link to the Lab 2 repo |
-| 3 Twenty questions | answers written (reconstructed list, Lecture 15 missing); pair practice and recording still to do | — |
-| 4 Warm-ups | all three, both timings of warm-up 2 | — |
-| 5 Stories | bug story, design decision | "what I would do differently in Lab 2" |
+| 1 GitHub | Lab 2 repo audited (below); Releases v1.0.0 / v1.0.1 with arm64 APK; history clean | topics; repo name; offline/error screenshot + README changes (need my approval); profile photo/bio/pins; 90-second reviews |
+| 2 CV | `docs/cv.pdf`, one page, project paragraph with the Travel Planner link, skills keep / learning | fill the `[bracketed]` personal fields and regenerate; send to two people |
+| 3 Twenty questions | 20 answers rewritten on Lab 2 files (reconstructed list, Lecture 15 missing) | pair practice (stars), recording |
+| 4 Warm-ups | reference solutions checked by hand and by tests | the timed attempts, warm-up 2 twice |
+| 5 Stories | three stories from Lab 2 in `INTERVIEW.md` | "wrong first guess" beat; telling one story to the group |
 
 ## Level 1 — Ninety seconds on GitHub
 
+### Lab 2 repository audit (2026-12-11, read-only: local git + public GitHub API)
+
+| Item | Found | Status |
+|---|---|---|
+| Name | `-travel-planner` (leading dash) | Rename to `travel-planner` in GitHub settings — mine to do |
+| Description | "Flutter REST API Travel Planner — Mobile Development Lab 2" | OK |
+| Topics | none | Add `flutter`, `dart`, `provider` — mine to do |
+| Visibility | public | OK |
+| README | what it is, run lines with `USE_FAKES`, architecture in five lines, 48 tests, Releases link | OK |
+| README screenshots | catalogue + country detail | Task wants the list + the error or offline state: needs an offline/error screenshot |
+| README Team / Decisions | placeholders | Open — R45; team data must come from the team |
+| Tree | `lib/core`, `lib/features`, `test/` at the top | OK |
+| History | `git log --all --diff-filter=A`: no `key.properties`, `.jks`, `.keystore`, `build/`, APK or symbols; only `android/key.properties.example` with placeholders | OK |
+| `git log --oneline` | 7 commits, each names a step (fakes → real APIs → Postman → v1.0.0 → v1.0.1 → audit) | Reads like a plan |
+| Release | "Travel Planner v1.0.0" and "Travel Planner v1.0.1" (pubspec `1.0.1+2`), `app-arm64-v8a-release.apk` in both, `symbols-1.0.1.zip` in v1.0.1 | OK |
+
 ### Contribution graph
-- What the last two months look like: _
-- What a reviewer concludes from it: _
+- What the commit history shows (from `git log`, not from the profile page): Lab 2 —
+  7 commits, all on 2026-12-10 and 2026-12-11; course repository — commits on 10 days
+  from 2026-09-17 to 2026-12-10, 25 of 40 on 2026-10-21.
+- What a reviewer concludes from it: Lab 2 looks like a two-day final push, and the course
+  repository has one big catch-up day. Next repository: commit as each step is done.
+- What the profile graph itself looks like: _ (check in a private window)
 
 ### My profile, private window, 90 s timer
 - Saw: _

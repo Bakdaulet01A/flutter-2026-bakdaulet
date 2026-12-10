@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+Source of docs/cv.pdf. Fields in [brackets] are personal data that is not in any
+repository: fill them in yourself, then regenerate the PDF (see practice15/README.md).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV — Bakdaulet Absatarov</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; }
+  .contact { color: #444; margin-bottom: 10pt; }
+  h2 { font-size: 11.5pt; text-transform: uppercase; letter-spacing: .06em; color: #1f4e8c;
+       border-bottom: 1px solid #c9d4e3; padding-bottom: 2pt; margin: 12pt 0 5pt; }
+  p { margin: 0 0 6pt; }
+  .todo { background: #fff3c4; }
+  ul { margin: 0; padding-left: 14pt; }
+  li { margin-bottom: 2pt; }
+  a { color: #1f4e8c; text-decoration: none; }
+  .row { display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <h1>Bakdaulet Absatarov</h1>
+  <div class="contact">
+    Flutter developer (junior) ·
+    <span class="todo">[City]</span> ·
+    <span class="todo">[email]</span> ·
+    <a href="https://github.com/Bakdaulet01A">github.com/Bakdaulet01A</a> ·
+    <span class="todo">[LinkedIn]</span>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row">
+    <span><b>Kazakh-British Technical University</b> — <span class="todo">[programme]</span></span>
+    <span class="todo">[start year]–[graduation year]</span>
+  </div>
+  <p>Course: Mobile Application Development with Flutter I (2026).</p>
+
+  <h2>Projects</h2>
+  <p><b>Travel Planner — Flutter.</b> Seven-screen client for three REST APIs (countries.dev catalogue,
+  MockAPI trips with full CRUD, DummyJSON login) with provider state management, offline file cache,
+  secure token storage, 48 unit/widget tests and two signed release APKs on GitHub Releases.
+  <a href="https://github.com/Bakdaulet01A/-travel-planner">github.com/Bakdaulet01A/-travel-planner</a></p>
+  <p><b>Course practices — Flutter.</b> Weekly practices from widgets to a REST client with a cache,
+  secure storage and tests; three timed live-coding warm-ups.
+  <a href="https://github.com/Bakdaulet01A/flutter-2026-bakdaulet">github.com/Bakdaulet01A/flutter-2026-bakdaulet</a></p>
+
+  <h2>Skills</h2>
+  <p><b>Keep</b> (each backed by a file in Travel Planner):</p>
+  <ul>
+    <li>Flutter, Dart — 7 screens, <code>lib/features/</code></li>
+    <li>provider, ChangeNotifier — <code>countries_model.dart</code>, <code>trips_model.dart</code></li>
+    <li>REST with <code>http</code> and JSON models, sealed error types — <code>api_client.dart</code>, <code>api_exception.dart</code>, <code>trip.dart</code></li>
+    <li>shared_preferences, flutter_secure_storage, file cache — <code>settings_model.dart</code>, <code>secure_store.dart</code>, <code>country_cache.dart</code></li>
+    <li>Unit and widget tests (48) — <code>test/</code></li>
+    <li>Signed Android release: keystore, obfuscation, symbols, <code>--dart-define</code> environments — <code>build.gradle.kts</code>, <code>env.dart</code>, GitHub Releases</li>
+    <li>git, GitHub Releases, Postman (13 documented requests)</li>
+  </ul>
+  <p><b>Learning:</b> iOS release and TestFlight, CI (GitHub Actions), crash reporting (Crashlytics / Sentry), team code review with pull requests.</p>
+</body>
+</html>

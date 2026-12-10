@@ -1,3 +1,5 @@
+> Superseded by `cv.html` / `cv.pdf` (2026-12-11). Kept as the first draft.
+
 # [Full name]
 
 [City] · [email] · github.com/Bakdaulet01A · [LinkedIn]
