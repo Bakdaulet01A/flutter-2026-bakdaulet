@@ -6,8 +6,8 @@ Only real observations go here. Empty fields stay empty until the thing has happ
 
 | Level | Done | Still open (mine to do unless noted) |
 |---|---|---|
-| 1 GitHub | Lab 2 repo audited (below); Releases v1.0.0 / v1.0.1 with arm64 APK; history clean | topics; repo name; offline/error screenshot + README changes (need my approval); profile photo/bio/pins; 90-second reviews |
-| 2 CV | `docs/cv.pdf`, one page, project paragraph with the Travel Planner link, skills keep / learning | fill the `[bracketed]` personal fields and regenerate; send to two people |
+| 1 GitHub | Lab 2 repo audited (below); Releases v1.0.0 / v1.0.1 with arm64 APK; history clean; topics added; README polished (lab2 commit `e1e1c0a`, not pushed yet) | repo name; offline screenshot in README after the manual check; profile photo/bio/pins; 90-second reviews |
+| 2 CV | `docs/cv.pdf` with real personal data, one A4 page, project paragraph with the Travel Planner link, skills + learning | send to two people and record their answers |
 | 3 Twenty questions | 20 answers rewritten on Lab 2 files (reconstructed list, Lecture 15 missing) | pair practice (stars), recording |
 | 4 Warm-ups | reference solutions checked by hand and by tests | the timed attempts, warm-up 2 twice |
 | 5 Stories | three stories from Lab 2 in `INTERVIEW.md` | "wrong first guess" beat; telling one story to the group |
@@ -20,7 +20,7 @@ Only real observations go here. Empty fields stay empty until the thing has happ
 |---|---|---|
 | Name | `-travel-planner` (leading dash) | Rename to `travel-planner` in GitHub settings — mine to do |
 | Description | "Flutter REST API Travel Planner — Mobile Development Lab 2" | OK |
-| Topics | none | Add `flutter`, `dart`, `provider` — mine to do |
+| Topics | `dart`, `flutter`, `provider` (added by me; confirmed through the GitHub API on 2026-12-11) | OK |
 | Visibility | public | OK |
 | README | what it is, run lines with `USE_FAKES`, architecture in five lines, 48 tests, Releases link | OK |
 | README screenshots | catalogue + country detail | Task wants the list + the error or offline state: needs an offline/error screenshot |

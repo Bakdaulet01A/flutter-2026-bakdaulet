@@ -4,7 +4,7 @@
 |---|---|
 | `NOTES.md` | Status table, 90-second notes, CV feedback, warm-up timings (filled as they happen) |
 | `INTERVIEW.md` | Twenty answers (reconstructed question list) and the three stories |
-| `docs/cv.pdf`, `docs/cv.html` | One-page CV and its source; `[bracketed]` fields are personal data to fill in |
+| `docs/cv.pdf`, `docs/cv.html` | One-page A4 CV and its HTML source |
 | `docs/cv_draft.md` | First CV draft (superseded) |
 | `lab2_prep/` | README template and release checklist for the future Lab 2 repository |
 | `warmups/warmup1_counter` | Counter + ChangeNotifier shared by two screens |
