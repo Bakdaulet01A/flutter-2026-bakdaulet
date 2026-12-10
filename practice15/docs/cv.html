@@ -14,6 +14,8 @@
   p { margin: 0 0 6pt; }
   ul { margin: 0; padding-left: 14pt; }
   li { margin-bottom: 2pt; }
+  .proj { margin-bottom: 2pt; }
+  .proj-list { margin-bottom: 6pt; }
   a { color: #1f4e8c; text-decoration: none; white-space: nowrap; }
   .row { display: flex; justify-content: space-between; }
 </style>
@@ -27,6 +29,11 @@
     <a href="https://github.com/Bakdaulet01A">github.com/Bakdaulet01A</a>
   </div>
 
+  <h2>Summary</h2>
+  <p>Information Systems student at KBTU building Android apps with Flutter and Dart. I ship REST clients
+  with provider state management, offline caching, secure token storage and automated tests, and I publish
+  signed release builds on GitHub.</p>
+
   <h2>Education</h2>
   <div class="row">
     <span><b>Kazakh-British Technical University</b> — Information Systems</span>
@@ -35,10 +42,15 @@
   <p>Relevant coursework: Mobile Application Development with Flutter (2026).</p>
 
   <h2>Projects</h2>
-  <p><b>Travel Planner — Flutter, Dart.</b> Seven-screen Android app on three REST APIs (countries.dev catalogue,
-  MockAPI trips with full CRUD, DummyJSON login): provider state management, offline file cache,
-  secure token storage, 48 unit and widget tests, signed release APKs published on GitHub Releases.
+  <p class="proj"><b>Travel Planner — Flutter, Dart.</b>
   <a href="https://github.com/Bakdaulet01A/-travel-planner">github.com/Bakdaulet01A/-travel-planner</a></p>
+  <ul class="proj-list">
+    <li>7 screens on 3 REST APIs: countries.dev catalogue, MockAPI trips with full CRUD, DummyJSON sign-in</li>
+    <li>48 unit and widget tests passing; <code>flutter analyze</code> reports 0 issues</li>
+    <li>2 signed releases (v1.0.0, v1.0.1) with an arm64 APK on GitHub Releases; obfuscated build with archived symbols</li>
+    <li>Offline file cache with a "saved at" banner; auth token in secure storage, sent to 1 of the 3 APIs only</li>
+    <li>13 API requests checked and documented in Postman</li>
+  </ul>
   <p><b>Users API client — Flutter, Dart.</b> REST client with sign-in, a sealed error type for network
   and server failures, a file cache for offline use and secure token storage.
   <a href="https://github.com/Bakdaulet01A/flutter-2026-bakdaulet">github.com/Bakdaulet01A/flutter-2026-bakdaulet</a></p>

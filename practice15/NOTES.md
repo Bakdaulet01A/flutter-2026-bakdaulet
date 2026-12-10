@@ -6,8 +6,8 @@ Only real observations go here. Empty fields stay empty until the thing has happ
 
 | Level | Done | Still open (mine to do unless noted) |
 |---|---|---|
-| 1 GitHub | Lab 2 repo audited (below); Releases v1.0.0 / v1.0.1 with arm64 APK; history clean; topics added; README polished (lab2 commit `e1e1c0a`) with the list and the offline state (`docs/screenshots/offline_catalogue.png`, my manual check on the emulator, 2026-12-11); lab2 commits not pushed yet | repo name (optional); profile photo/bio/pins; 90-second reviews |
-| 2 CV | `docs/cv.pdf` with real personal data, one A4 page, project paragraph with the Travel Planner link, skills + learning | send to two people and record their answers |
+| 1 GitHub | Lab 2 repo audited (below); Releases v1.0.0 / v1.0.1 with arm64 APK; history clean; topics added; README polished (lab2 commit `e1e1c0a`) with the list and the offline state (`docs/screenshots/offline_catalogue.png`, my manual check on the emulator, 2026-12-11); lab2 commits not pushed yet ; profile name, bio and two pinned repositories set | profile photo (screenshot shows the default identicon); repo name (optional); 90-second reviews |
+| 2 CV | `docs/cv.pdf` with real personal data, one A4 page, project paragraph with the Travel Planner link, skills + learning | AI-assisted review recorded and applied (summary, measurable results); still: send to two people and record their answers |
 | 3 Twenty questions | 20 answers rewritten on Lab 2 files (reconstructed list, Lecture 15 missing) | pair practice (stars), recording |
 | 4 Warm-ups | reference solutions checked by hand and by tests | the timed attempts, warm-up 2 twice |
 | 5 Stories | three stories from Lab 2 in `INTERVIEW.md` | "wrong first guess" beat; telling one story to the group |
@@ -36,7 +36,20 @@ Only real observations go here. Empty fields stay empty until the thing has happ
   from 2026-09-17 to 2026-12-10, 25 of 40 on 2026-10-21.
 - What a reviewer concludes from it: Lab 2 looks like a two-day final push, and the course
   repository has one big catch-up day. Next repository: commit as each step is done.
-- What the profile graph itself looks like: _ (check in a private window)
+- What the profile graph itself looks like (from `docs/github_profile.png`, 2026-12-11):
+  "64 contributions in the last year", a few squares in Jan–Feb, most activity Sep–Nov,
+  then the Lab 2 commits in December.
+
+### GitHub profile setup (2026-12-11, evidence: `docs/github_profile.png`)
+
+| Item | What the screenshot / public API shows | Status |
+|---|---|---|
+| Name | Bakdaulet Absatarov | Done |
+| Bio | "Information Systems student at KBTU. Junior Flutter Developer \| Dart \| REST APIs" | Done |
+| Company / location | KBTU · Almaty, Kazakhstan | Done |
+| Pinned repositories | `-travel-planner` (Lab 2) and `flutter-2026-bakdaulet` (course practices) | Done — two pinned |
+| Photo | The avatar in the screenshot is the GitHub default identicon (generated pattern), not a personal photo | Open — upload a photo, then retake the screenshot |
+| Reviewer note | The pinned `flutter-2026-bakdaulet` card has no description and shows C++ as the main language (generated platform files) | Optional: add a description |
 
 ### My profile, private window, 90 s timer
 - Saw: _
@@ -49,6 +62,20 @@ Only real observations go here. Empty fields stay empty until the thing has happ
 ## Level 2 — CV feedback ("what would you ask me first?")
 - Person who hires developers: _
 - Person who does not: _
+
+### AI-assisted CV review (2026-12-11)
+Source: AI-assisted CV review. It is not one of the two human answers the task asks for;
+those fields above stay open until real people answer.
+
+1. The CV is well-structured, concise, and easy to read. Recommendation: add a short
+   professional summary.
+2. Technical skills and project achievements are presented clearly. Recommendation:
+   highlight measurable results.
+
+Applied in `docs/cv.pdf` (still one A4 page): a three-line Summary; the Travel Planner
+entry turned into bullets with numbers that come from the Lab 2 repository — 7 screens,
+3 APIs, 48 tests, 0 analyzer issues, 2 signed releases, token sent to 1 of 3 APIs,
+13 Postman requests.
 
 ## Level 3 — Pair practice and recording
 - Pair practice: date _, partner _, rounds _ ; starred questions: _
