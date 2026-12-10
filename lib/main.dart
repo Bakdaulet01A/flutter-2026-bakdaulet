@@ -1,56 +1,76 @@
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-    .DS_Store
-    .atom/
-    .build/
-    .buildlog/
-    .history
-    .svn/
-    .swiftpm/
-migrate_working_dir/
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-# IntelliJ related
-*.iml
-*.ipr
-*.iws
-    .idea/
+import 'core/api/api_client.dart';
+import 'core/env.dart';
+import 'core/storage/secure_store.dart';
+import 'features/auth/auth_model.dart';
+import 'features/auth/login_screen.dart';
+import 'features/settings/settings_model.dart';
+import 'features/users/fake_user_repository.dart';
+import 'features/users/user_repository.dart';
+import 'features/users/users_cache.dart';
+import 'features/users/users_model.dart';
+import 'features/users/users_screen.dart';
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-# Flutter/Dart/Pub related
-**/doc/api/
-**/ios/Flutter/.last_build_id
-    .dart_tool/
-    .flutter-plugins-dependencies
-    .pub-cache/
-    .pub/
-/build/
-/coverage/
+  final prefs = SharedPreferencesAsync();
 
-# Symbolication related
-app.*.symbols
+  final dark = await prefs.getBool('darkMode') ?? false;
+  final city = await prefs.getString('cityFilter');
 
-# Obfuscation related
-app.*.map.json
+  const secureStore = SecureStore();
+  final token = await secureStore.readToken();
 
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+  final api = ApiClient.production(secureStore, host: Env.host);
 
-# Widget Preview related
-    .widget_preview/
+  final UserRepository repo = Env.useFakes
+      ? FakeUserRepository()
+      : HttpUserRepository(api, UsersCache());
 
-# Practice 14: signing secrets
-*.jks
-*.keystore
-android/key.properties
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => SettingsModel(prefs, dark: dark, city: city),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => AuthModel(secureStore, token: token),
+        ),
+        ChangeNotifierProvider(create: (_) => UsersModel(repo)..load()),
+      ],
+      child: const App(),
+    ),
+  );
+}
 
-# Practice 14: local environment files
-env/*.local.json
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsModel>();
+    final auth = context.watch<AuthModel>();
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      themeMode: settings.dark ? ThemeMode.dark : ThemeMode.light,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blue,
+          brightness: Brightness.light,
+        ),
+      ),
+      darkTheme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blue,
+          brightness: Brightness.dark,
+        ),
+      ),
+      home: auth.signedIn ? const UsersScreen() : const LoginScreen(),
+    );
+  }
+}

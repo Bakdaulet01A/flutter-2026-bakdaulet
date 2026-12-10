@@ -16,8 +16,11 @@ class ApiClient {
     this.host = 'jsonplaceholder.typicode.com',
   });
 
-  factory ApiClient.production(SecureStore store) {
-    return ApiClient(http.Client(), store);
+  factory ApiClient.production(
+    SecureStore store, {
+    String host = 'jsonplaceholder.typicode.com',
+  }) {
+    return ApiClient(http.Client(), store, host: host);
   }
 
   final http.Client _client;

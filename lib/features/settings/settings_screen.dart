@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../auth/auth_model.dart';
 import '../users/users_model.dart';
+import 'about_screen.dart';
 import 'settings_model.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -46,6 +47,17 @@ class SettingsScreen extends StatelessWidget {
               ],
               onChanged: settings.setCity,
             ),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About'),
+            subtitle: const Text('Version and build information'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => const AboutScreen()));
+            },
           ),
           const Divider(),
           ListTile(
