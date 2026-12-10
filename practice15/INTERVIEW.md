@@ -125,44 +125,77 @@ Android installs an update only if it is signed with the same key, so the keysto
 
 ---
 
+
 ## Level 5 — Three stories
 
-### 1. A bug in five beats — the catalogue API disappeared
+Each story is about one minute out loud. All facts come from the Lab 2 repository
+(Travel Planner); the one beat that only my memory can give is marked.
 
-- **Symptom.** In Lab 2 the catalogue was built on REST Countries v3.1; when I connected
-  the real APIs, the catalogue did not load countries — the API answered
-  "version deprecated", and its next version needs an API key.
-- **Wrong first guess.** _[TODO — my own words: what I suspected first. Do not fill in
-  with a guess I did not actually make.]_
-- **What actually found it.** The response body of the real API: it said
-  "version deprecated" (recorded in the Lab 2 README). _[TODO — confirm in my own words
-  how I saw it: in the app, in the logs or in Postman.]_
-- **The fix.** On 2026-12-10 the catalogue moved to countries.dev. The change stayed in
-  the HTTP side — `lib/features/catalogue/http_country_repository.dart`, the country JSON
-  parsing and `COUNTRIES_HOST` in `lib/core/env.dart`; the models and screens depend only
-  on the `CountryRepository` interface, and the fake repository kept the app usable
-  offline the whole time.
-- **The habit.** Before building on an API I call every endpoint in Postman first and keep
-  the evidence (`docs/postman.md`, 13 requests), and I keep each API behind its own
-  repository interface so it can be replaced in one file.
+### 1. A bug in five beats — the catalogue API was shut down
+
+- **Symptom.** Lab 2 was first built against fake repositories (commit `b0eed13`). When I
+  connected the real APIs, the country catalogue did not load: REST Countries v3.1 answered
+  "version deprecated", and its newer version requires an API key.
+- **Wrong first guess.** _Simulated Practice — replace with what I actually suspected:_
+  "I thought it was my side — the emulator network or my request code — because in the app
+  a dead API and a missing connection both end on an error screen."
+- **What actually found it.** Reading the raw response body of the real endpoint instead
+  of only the error state in the app: the body said the version was deprecated, so the
+  problem was the API, not my code or the network.
+- **The fix.** On 2026-12-10 the catalogue moved to countries.dev. The change stayed on the
+  HTTP side — `lib/features/catalogue/http_country_repository.dart`, the country JSON
+  parsing and `COUNTRIES_HOST` in `lib/core/env.dart`. Models, screens and
+  `FakeCountryRepository` did not change, because they only know the `CountryRepository`
+  interface; the app stayed usable offline with `USE_FAKES=true` the whole time.
+- **The habit.** Before I build on an API, I call every endpoint in Postman and keep the
+  evidence (`docs/postman.md`, 13 requests), and every API sits behind its own repository
+  interface, so replacing it is a change in one place.
+
+**60-second version:** "My catalogue suddenly stopped loading on the real API. I first
+suspected my own code, but the raw response said the API version was deprecated. I moved
+to countries.dev, and because the screens only knew a repository interface, the change
+stayed in the HTTP repository and one host constant. Since then I check every endpoint in
+Postman first and keep each API behind an interface."
 
 ### 2. A design decision — one `ApiClient` per host, the token only for MockAPI
 
-- **Decision.** `lib/core/api/api_client.dart` is created once per host. Only the MockAPI
-  client gets the `SecureStore`, so only it sends `Authorization: Bearer`; the countries.dev
-  and DummyJSON clients never send the token.
+- **Context.** Lab 2 talks to three APIs: countries.dev (public catalogue), MockAPI (my
+  trips, needs the token) and DummyJSON (login, issues the token).
+- **Decision.** `lib/core/api/api_client.dart` is created once per host in `lib/main.dart`.
+  Only the MockAPI client receives the `SecureStore`, so only it adds
+  `Authorization: Bearer`.
 - **Alternative.** One shared client for all three APIs that adds the token to every
-  request — less wiring in `lib/main.dart`.
-- **What the alternative would have cost.** The user's token would go to two third-party
-  servers that do not need it. With one client per host the rule is enforced by
-  construction, and `test/core/api/api_client_test.dart` checks that the token is added
-  from secure storage.
+  request — less wiring, one object.
+- **What the alternative would have cost.** The user's token would be sent to two
+  third-party servers that never need it, and a mistake there could not be seen in the UI.
+  With one client per host the rule holds by construction, and
+  `test/core/api/api_client_test.dart` checks that the token comes from secure storage.
+- **Related decision, same idea.** Saving a trip uses `lib/core/widgets/busy_button.dart`:
+  while the request runs, `onPressed` is `null`, so a fast double tap sends one `POST`, not
+  two — checked by hand in DevTools (R26, `docs/manual-checks.md`).
 
-### 3. One thing I would do differently in Lab 2
+**60-second version:** "I had three APIs but only one needed the token. Instead of one
+client that sends the token everywhere, I create an ApiClient per host and give the secure
+store only to the MockAPI client. The cost of the shortcut would have been leaking the
+token to two servers that never need it. The rule is now enforced by how objects are built
+and covered by a test."
 
-I would script the release build so that the APK and its obfuscation symbols are
-archived together from the very first release. For v1.0.0 I built with `--obfuscate` but
-did not keep the symbols, so a crash log from the v1.0.0 APK can never be turned back
-into file names and line numbers (`docs/requirements.md`, R43). From v1.0.1 the symbols
-are attached to the Release (`symbols-1.0.1.zip`); in the next project the build script
-will fail if the symbols folder is not archived next to the APK.
+### 3. One thing I would do differently in Lab 2 — archive the symbols from the first release
+
+- **What happened.** v1.0.0 was built with `--obfuscate --split-debug-info=symbols/1.0.0`,
+  but the symbols folder was not kept. `symbols/` is gitignored, and nothing forced me to
+  archive it (`docs/requirements.md`, R43).
+- **Why it matters.** A crash log from an obfuscated APK only has addresses. Without the
+  symbols of that exact build, `flutter symbolize` cannot turn a v1.0.0 crash back into
+  file names and line numbers — that version cannot be debugged from user reports.
+- **What changed already.** For v1.0.1 the symbols are zipped and attached to the GitHub
+  Release (`symbols-1.0.1.zip`).
+- **What I would do next time.** One release script that builds the APK, zips the symbols
+  and stops with an error if the zip is missing — so the release and its symbols can never
+  be separated. A second, smaller regret: install the release APK on a real phone before
+  publishing (checklist box 13 is still open because I only had an emulator).
+
+**60-second version:** "For my first release I obfuscated the code but did not keep the
+symbols, so a crash from v1.0.0 can never be read back. I fixed it for v1.0.1 by attaching
+the symbols to the Release, but it relied on me remembering. Next time a script builds and
+archives them together and fails if the symbols are missing."

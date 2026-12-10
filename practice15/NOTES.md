@@ -112,3 +112,99 @@ Automated: `flutter analyze` — no issues, `flutter test` — all passed, in al
 
 ## Level 5 — Story told to the group
 - Which story: _ ; time: _ s (target < 90 s)
+
+---
+
+# Simulated Practice and AI-assisted Feedback
+
+> **Read this first.** Everything below this line was produced with an AI assistant on
+> 2026-12-11. Sections marked **AI-assisted Feedback** are reviews written by the AI from the
+> real files (CV, profile screenshot, INTERVIEW.md). Sections marked **Simulated Practice**
+> are rehearsal material: they are **not** measured results of my own practice.
+> They do not replace the real items the task asks for — two human CV answers, a classmate's
+> profile review, pair practice, a phone recording, timed warm-ups and the story told to the
+> group. Those stay in the sections above and stay empty until they really happen.
+
+## AI-assisted Feedback — two CV reviews (`docs/cv.pdf`, 2026-12-11)
+
+The two reviews take two points of view the task asks for. Both are written by the AI, not by
+real people.
+
+**Review A — the view of someone who hires developers**
+- Strong: the Travel Planner bullets have numbers that can be checked in the repository
+  (48 tests, 0 analyzer issues, 2 signed releases, 13 Postman requests); the summary is short.
+- To improve: "obfuscated build with archived symbols" is true for v1.0.1 only — say
+  "v1.0.1" so the claim survives a question. The second project links to the whole course
+  repository; a link straight to its folder saves the reviewer a click.
+- First question this reviewer would ask: "Why provider and not Riverpod or BLoC, and what
+  would change if the app grew to twenty screens?"
+
+**Review B — the view of someone who does not hire developers**
+- Strong: one page, clear headings, the contact line is easy to find.
+- To improve: names like MockAPI, DummyJSON and ChangeNotifier mean nothing to a non-developer;
+  the first bullet could start with what the app does for a user ("plan trips to any country").
+- First question this reviewer would ask: "What does the Travel Planner do, and who would use it?"
+
+## AI-assisted Feedback — 90-second profile review (from `docs/github_profile.png`)
+
+- **Saw:** full name, a clear bio ("Information Systems student at KBTU. Junior Flutter
+  Developer | Dart | REST APIs"), KBTU and Almaty, two pinned public repositories, a
+  contribution graph with 64 contributions, most of them September–November.
+- **Did not see:** a personal photo (the avatar is the default identicon), a profile README,
+  a description on the pinned `flutter-2026-bakdaulet` (its card shows C++ as the language,
+  from generated platform files), and the repository name `-travel-planner` starts with a dash.
+- **What I would ask first (three sentences):** "Your Travel Planner shows a signed release —
+  did you install that APK on a real phone? Why are all its commits from the last two days?
+  What part of the app would you rewrite first?"
+
+## Simulated Practice — 10 interview rounds
+
+Method: question numbers were drawn at random (shell `$RANDOM`, 1–20; repeats allowed, as in
+pair practice). The time is an **estimate** from the length of the written reference answer at
+150 words per minute — not a measured time of my own speaking. 40 s is the task's limit.
+
+| Round | Question | Reference answer | Estimated time | Over 40 s? |
+|---|---|---|---|---|
+| 1 | 1 StatelessWidget vs StatefulWidget | 79 words | 32 s | no |
+| 2 | 4 Future, async and await | 73 words | 29 s | no |
+| 3 | 1 StatelessWidget vs StatefulWidget | 79 words | 32 s | no |
+| 4 | 13 Typed errors with a sealed class | 70 words | 28 s | no |
+| 5 | 12 HTTP requests with the http package | 80 words | 32 s | no |
+| 6 | 5 FutureBuilder, and why the future is a field | 67 words | 27 s | no |
+| 7 | 3 Widget lifecycle: initState and dispose | 72 words | 29 s | no |
+| 8 | 9 Provider and where to put it | 65 words | 26 s | no |
+| 9 | 11 Repository pattern | 91 words | 36 s | no |
+| 10 | 12 HTTP requests with the http package | 80 words | 32 s | no |
+
+Longest reference answers overall (not drawn in these rounds, worth rehearsing):
+17 Unit tests vs widget tests — 99 words, 40 s; 20 Version number and release signing —
+89 words, 36 s; 10 watch / read / select — 84 words, 34 s.
+
+## Simulated Practice — example warm-up results
+
+**Illustrative example only — these times are not measured.** It shows what a filled-in row
+should look like; the real table "Level 4 — Warm-ups" above stays empty until I time myself.
+
+| Warm-up | Example time | Example state at the stop | Example stall | What to say at minute 18 |
+|---|---|---|---|---|
+| 1 Counter + provider | 15 min | both screens share the count, buttons work | placing the provider above `MaterialApp` | "Next I would add a unit test for the model — want me to?" |
+| 2 List, 4 states (attempt 1) | 20 min | loading, error + Retry, data; empty state missing | writing the sealed state classes | "The empty branch is one more case in the switch — I'll add it next." |
+| 3 Form + validators | 18 min | validators work, unit test for the rule passes | regex for the email | "I'd move the rules into one class and test each one." |
+| 2 List, 4 states (attempt 2) | 14 min | all four states | — | — |
+
+Example difference for warm-up 2: 20 − 14 = 6 minutes.
+
+## AI-assisted Feedback — how to improve the spoken answers
+
+1. **First sentence = the definition, under ten words.** Say "A Future is a value that
+   arrives later" and stop for a breath; the file name comes second.
+2. **Shorten the long answers before rehearsing them.** Q17, Q20 and Q11 are the longest
+   (99, 89 and 91 words). Cut each third sentence to one fact.
+3. **Name the file, not the path.** Out loud, "in `trip.dart`" is enough; full paths sound
+   memorised.
+4. **Keep one Lab 2 example per answer.** If an answer has two files, drop one.
+5. **Never start with "it depends".** Start with the rule, then the exception.
+6. **Practise the three stories with the 60-second versions in `INTERVIEW.md`** and time
+   them; the group-session limit is 90 seconds.
+7. **Record, then listen once.** Write down only two things to change — a filler word or a
+   pause — and fix just those in the next round.
