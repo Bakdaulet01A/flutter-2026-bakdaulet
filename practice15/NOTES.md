@@ -50,5 +50,18 @@ Timed attempts are mine, done from an empty `flutter create`, committed when the
 
 - Warm-up 2: attempt 1 took _ min, attempt 2 took _ min → difference _ min.
 
+### Reference solutions — manual run (2026-12-10, emulator Pixel 7 (2))
+
+This is a check of the reference code in `warmups/`, not a timed attempt.
+
+| Warm-up | What I checked by hand | Result |
+|---|---|---|
+| 1 Counter | Count changes from the button on each screen; both screens show the same value | Works |
+| 2 List | Data list shown; network error shown with Retry; Retry works | Works |
+| 2 List | Empty state | Works — checked by hand in a second run on the same day, after a "Toggle empty list" button (inbox/list icon in the app bar) was added; also covered by the tests `data, empty and error states` and `empty toggle shows the empty state and back` |
+| 3 Form | Validators reject invalid input and accept valid input | Works |
+
+Automated: `flutter analyze` — no issues, `flutter test` — all passed, in all three projects.
+
 ## Level 5 — Story told to the group
 - Which story: _ ; time: _ s (target < 90 s)

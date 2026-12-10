@@ -3,11 +3,13 @@ abstract interface class ItemsRepository {
   Future<List<String>> getAll();
 }
 
+const defaultItems = ['Apples', 'Bread', 'Milk'];
+
 /// Fake that fails or returns nothing on demand — for demos and tests.
 class FakeItemsRepository implements ItemsRepository {
   FakeItemsRepository({
     this.shouldFail = false,
-    this.items = const ['Apples', 'Bread', 'Milk'],
+    this.items = defaultItems,
     this.delay = const Duration(milliseconds: 300),
   });
 

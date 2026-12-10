@@ -27,6 +27,26 @@ void main() {
     expect(bad.state, isA<ItemsError>());
   });
 
+  testWidgets('empty toggle shows the empty state and back', (tester) async {
+    final r = repo();
+    final model = ItemsModel(r);
+    await tester.pumpWidget(ChangeNotifierProvider.value(
+      value: model,
+      child: MaterialApp(home: ItemsScreen(repository: r)),
+    ));
+    model.load();
+    await tester.pumpAndSettle();
+    expect(find.text('A'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Toggle empty list'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing here yet'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Toggle empty list'));
+    await tester.pumpAndSettle();
+    expect(find.text('Apples'), findsOneWidget);
+  });
+
   testWidgets('Retry recovers from an error', (tester) async {
     final r = repo(fail: true);
     final model = ItemsModel(r);

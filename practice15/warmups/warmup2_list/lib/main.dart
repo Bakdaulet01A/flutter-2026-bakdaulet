@@ -29,6 +29,15 @@ class ItemsScreen extends StatelessWidget {
         actions: [
           if (repository != null)
             IconButton(
+              tooltip: 'Toggle empty list',
+              icon: Icon(repository!.items.isEmpty ? Icons.inbox : Icons.list),
+              onPressed: () {
+                repository!.items = repository!.items.isEmpty ? defaultItems : const [];
+                context.read<ItemsModel>().load();
+              },
+            ),
+          if (repository != null)
+            IconButton(
               tooltip: 'Toggle failure',
               icon: Icon(repository!.shouldFail ? Icons.cloud_off : Icons.cloud),
               onPressed: () {
